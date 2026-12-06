@@ -1,4 +1,4 @@
-import DataTable from "./DataTable";
+import DataTable from "../components/DataTable";
 import { getPolicies, getPolicy } from "../utils/api";
 
 export default function Policy() {

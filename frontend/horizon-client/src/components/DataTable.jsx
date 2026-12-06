@@ -1,16 +1,16 @@
-//Helper component
 import { useState, useEffect, useCallback } from "react";
 import { label, show } from "../utils/api";
+import StatusBadge from "./StatusBadge";
 
-// Shared list + lookup + detail view. Columns generated based on API response.
-export default function DataTable({ title, blurb, item, fetchAll, fetchOne }) {
-  const [rows, setRows] = useState([]);
+export default function DataTable({ title, blurb, noun, fetchAll, fetchOne }) {
+  
+  const [rows, setRows] = useState(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
   const [lookup, setLookup] = useState("");
 
   const load = useCallback(async () => {
-    setRows([]);
+    setRows(null);
     setError("");
     setSelected(null);
     try {
@@ -33,7 +33,7 @@ export default function DataTable({ title, blurb, item, fetchAll, fetchOne }) {
       setSelected(await fetchOne(id));
     } catch (err) {
       setSelected(null);
-      setError(`Could not find ${item} "${id}": ${err.message}`);
+      setError(`Could not find ${noun} "${id}": ${err.message}`);
     }
   };
 
@@ -45,14 +45,14 @@ export default function DataTable({ title, blurb, item, fetchAll, fetchOne }) {
       <p className="sub">{blurb}</p>
 
       <form className="bar" onSubmit={findById}>
-        <input aria-label={`${item} ID`} placeholder={`${item} ID`} value={lookup} onChange={(e) => setLookup(e.target.value)} />
-        <button className="btn" type="submit">Find {item}</button>
+        <input aria-label={`${noun} ID`} placeholder={`${noun} ID`} value={lookup} onChange={(e) => setLookup(e.target.value)} />
+        <button className="btn" type="submit">Find {noun}</button>
         <button className="btn ghost" type="button" onClick={load}>Reload list</button>
       </form>
 
       <div className="panel scroll">
         {error && <div className="msg err" role="alert">{error}</div>}
-        {!error && rows === null && <div className="msg">Loading... {title.toLowerCase()}…</div>}
+        {!error && rows === null && <div className="msg">Loading {title.toLowerCase()}…</div>}
         {rows && rows.length === 0 && <div className="msg">The API returned no {title.toLowerCase()}.</div>}
         {rows && rows.length > 0 && (
           <table>
@@ -68,7 +68,9 @@ export default function DataTable({ title, blurb, item, fetchAll, fetchOne }) {
                   onClick={() => setSelected(r)}
                   onKeyDown={(e) => e.key === "Enter" && setSelected(r)}
                 >
-                  {columns.map((c) => <td key={c}>{show(r[c])}</td>)}
+                  {columns.map((c) => (
+                    <td key={c}>{/status/i.test(c) ? <StatusBadge value={r[c]} /> : show(r[c])}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -77,11 +79,11 @@ export default function DataTable({ title, blurb, item, fetchAll, fetchOne }) {
       </div>
 
       {selected && (
-        <dl className="panel detail" aria-label={`${item} details`}>
+        <dl className="panel detail" aria-label={`${noun} details`}>
           {Object.entries(selected).map(([k, v]) => (
             <div key={k}>
               <dt>{label(k)}</dt>
-              <dd>{show(v)}</dd>
+              <dd>{/status/i.test(k) ? <StatusBadge value={v} /> : show(v)}</dd>
             </div>
           ))}
         </dl>

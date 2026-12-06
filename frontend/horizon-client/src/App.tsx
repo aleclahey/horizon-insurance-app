@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Dashboard from "./components/Dashboard";
-import Customer from "./components/Customer";
-import Policy from "./components/Policy";
-import Premium from "./components/Premium"
+import Dashboard from "./Pages/Dashboard";
+import Customer from "./Pages/Customer";
+import Policy from "./Pages/Policy";
+import Premium from "./Pages/Premium"
 import "./index.css";
 
 const NAV = [

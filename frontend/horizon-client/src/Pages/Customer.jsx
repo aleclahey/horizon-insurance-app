@@ -1,5 +1,5 @@
-import DataTable from "./DataTable";
-import { getCustomers, getCustomer } from "../utils/api";
+import DataTable from "../components/DataTable";
+import { getCustomers, getCustomer } from "../../utils/api";
 
 export default function Customer() {
   return (

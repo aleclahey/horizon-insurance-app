@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -44,18 +46,11 @@
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
 }
 
+/* The Horizon layout fills the window, so #root no longer centers or narrows it */
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+  width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -77,35 +72,636 @@ h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
   margin: 32px 0;
+
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
+code {
   font-family: var(--mono);
   display: inline-flex;
   border-radius: 4px;
   color: var(--text-h);
-}
-
-code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+/* ------------------------------------------------------------------
+   Horizon app (scoped to .ins). Always light, so it ignores the
+   dark-mode tokens above.
+------------------------------------------------------------------- */
+
+.ins {
+  --ink: #12202b;
+  --muted: #5d6b78;
+  --line: #d3dae1;
+  --panel: #fff;
+  --teal: #0e5a63;
+  --teal-d: #0a444b;
+  --amber: #c77d0a;
+  --red: #a62b2b;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: #eaeff3;
+  color-scheme: light;
+  flex: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  text-align: left;
+}
+
+.ins * {
+  box-sizing: border-box;
+}
+
+.ins nav {
+  background: var(--ink);
+  color: #dfe7ec;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ins nav h1 {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 8px 2px;
+  color: #fff;
+}
+
+.ins nav p {
+  font-size: 12px;
+  margin: 0 8px 24px;
+  color: #8fa1ae;
+}
+
+.ins nav button {
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ins nav button:hover {
+  background: #1e3140;
+}
+
+.ins nav button[aria-current="page"] {
+  background: var(--teal);
+  color: #fff;
+}
+
+.ins button:focus-visible,
+.ins input:focus-visible,
+.ins select:focus-visible,
+.ins tr:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.ins main {
+  padding: 32px clamp(16px, 4vw, 48px);
+  max-width: 1100px;
+  width: 100%;
+}
+
+.ins h2 {
+  font-family: inherit;
+  font-size: 24px;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ins .sub {
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+
+.ins .bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ins input,
+.ins select {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.ins .btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ins .btn:hover {
+  background: var(--teal-d);
+}
+
+.ins .btn.ghost {
+  background: #fff;
+  color: var(--teal);
+}
+
+.ins .btn.ghost:hover {
+  background: #eef6f7;
+}
+
+.ins .btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.ins .panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ins .scroll {
+  overflow-x: auto;
+}
+
+.ins table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+.ins th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ins td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef1f4;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ins tbody tr {
+  cursor: pointer;
+}
+
+.ins tbody tr:hover td {
+  background: #f4f8fa;
+}
+
+.ins tr.sel td {
+  background: #e0eef0 !important;
+}
+
+.ins .msg {
+  padding: 20px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ins .err {
+  color: var(--red);
+}
+
+.ins .detail {
+  margin: 16px 0 0;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 24px;
+}
+
+.ins .detail.flat {
+  margin: 0;
+  padding: 0;
+}
+
+.ins .detail dt {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.ins .detail dd {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ins .form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 20px;
+  align-items: end;
+}
+
+.ins label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ins .result {
+  margin-top: 16px;
+  padding: 22px 24px;
+}
+
+.ins .big {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--teal);
+  margin: 4px 0 14px;
+}
+
+.ins .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ins .tile {
+  padding: 16px 18px;
+}
+
+.ins .tval {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--teal);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.ins .charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.ins .chart {
+  padding: 18px 20px;
+}
+
+.ins .chart h3 {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.ins .note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.ins .hbars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ins .hbars li {
+  display: grid;
+  grid-template-columns: minmax(70px, 120px) 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.ins .hname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ins .htrack {
+  background: #eef2f5;
+  border-radius: 4px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.ins .hfill {
+  display: block;
+  height: 100%;
+  background: var(--st, var(--teal));
+  border-radius: 4px;
+  min-width: 3px;
+}
+
+.ins .hval {
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: right;
+}
+
+.ins .vbars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 190px;
+  padding-top: 4px;
+}
+
+.ins .vcol {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ins .vbar {
+  display: block;
+  width: 100%;
+  background: var(--amber);
+  border-radius: 4px 4px 0 0;
+  min-height: 3px;
+}
+
+.ins .vval {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+.ins .vlab {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Line chart */
+.ins .linechart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ins .lgrid {
+  stroke: #e3e8ec;
+  stroke-width: 1;
+}
+
+.ins .lax {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.ins .lline {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ins .larea {
+  fill: var(--amber);
+  opacity: .13;
+}
+
+.ins .ldot {
+  fill: #fff;
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+
+.ins .ldot:hover {
+  fill: var(--amber);
+}
+
+/* Loading */
+.ins .loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ins .loading.full {
+  min-height: 60vh;
+  padding: 0;
+}
+
+.ins .spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--line);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: ins-spin .8s linear infinite;
+}
+
+@keyframes ins-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ins .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Pie / donut chart */
+.ins .pie {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ins .pie svg {
+  width: 170px;
+  height: 170px;
+  flex: none;
+}
+
+.ins .pslice {
+  fill: none;
+  stroke: var(--st, var(--fb));
+  stroke-width: 22;
+}
+
+.ins .ptotal {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.ins .plabel {
+  font-size: 8px;
+  fill: var(--muted);
+}
+
+.ins .legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 150px;
+  font-size: 13px;
+}
+
+.ins .legend li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.ins .swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--st, var(--fb));
+}
+
+.ins .lval {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted);
+}
+
+/* Status colors: text color (--st) and tint (--st-bg) */
+.ins .badge {
+  --st: #5d6b78;
+  --st-bg: #eef2f5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--st-bg);
+  color: var(--st);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.ins .badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ins .st-active {
+  --st: #23743f;
+  --st-bg: #e1f3e7;
+}
+
+.ins .st-pending {
+  --st: #9a6406;
+  --st-bg: #fcefd2;
+}
+
+.ins .st-lapsed {
+  --st: #5b4aa5;
+  --st-bg: #e9e5f7;
+}
+
+.ins .st-cancelled {
+  --st: #a62b2b;
+  --st-bg: #fbe4e4;
+}
+
+@media (max-width:720px) {
+  .ins {
+    grid-template-columns: 1fr;
+  }
+
+  .ins nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .ins nav p {
+    display: none;
+  }
+
+  .ins nav h1 {
+    margin: 0 12px 0 4px;
+  }
 }
